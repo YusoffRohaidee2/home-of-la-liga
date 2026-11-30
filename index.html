@@ -189,9 +189,16 @@
 
             <!-- Video Player Screen Wrapper -->
             <div class="w-full aspect-video relative bg-black">
-                <video id="cyber-player" class="video-js vjs-big-play-centered vjs-fluid w-full h-full" controls preload="auto" crossorigin="anonymous">
-                    <p class="vjs-no-js">JavaScript diperlukan untuk memutar siaran ini.</p>
-                </video>
+                <div id="vjsWrapper" class="w-full h-full">
+                    <video id="cyber-player" class="video-js vjs-big-play-centered vjs-fluid w-full h-full" controls preload="auto" crossorigin="anonymous">
+                        <p class="vjs-no-js">JavaScript diperlukan untuk memutar siaran ini.</p>
+                    </video>
+                </div>
+                <iframe id="cyber-iframe"
+                        class="hidden w-full h-full border-0"
+                        src="about:blank"
+                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                        allowfullscreen></iframe>
             </div>
         </section>
 
@@ -217,57 +224,133 @@
     </footer>
 
     <script>
-        // Updated Stream Channel Source Data
+        // New Stream Channel Source Data
         const channels = [
             {
                 id: 0,
                 name: "ESPN2 USA",
-                url: "https://tvsen7.aynascope.net/espn2/index.m3u8"
+                url: "https://ameditv.ai.studio/api/proxy?url=http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8",
+                type: "hls"
             },
             {
                 id: 1,
-                name: "Z'Or TV",
-                url: "https://stream8.cinerama.uz/1016/index.m3u8"
+                name: "T-Sports",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8",
+                type: "hls"
             },
             {
                 id: 2,
-                name: "Belarus 5",
-                url: "https://ngtrk.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8"
+                name: "Z'Or TV",
+                url: "https://stream8.cinerama.uz/1016/index.m3u8",
+                type: "hls"
             },
             {
                 id: 3,
-                name: "beIN Sports 1 Arabia",
-                url: "https://balance.footballii.ir/hls2/bein1.m3u8"
+                name: "Belarus 5",
+                url: "https://ngtrk.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8",
+                type: "hls"
             },
             {
                 id: 4,
-                name: "beIN Sports 1 Arabia (Server 2)",
-                url: "https://cp11.adabmedia.com/hls2/bein1.m3u8"
+                name: "Prima Sport 1",
+                url: "https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk1%2Fusergenrx0cir27aq-got.htm",
+                type: "iframe"
             },
             {
                 id: 5,
-                name: "beIN Sports 1 Arabia (Server 3)",
-                url: "https://tv.alziocell.my.id/proxy.php/proxy.php?url=http://dashcloudflare.ddns.net/live/ar/qa/bein/bein_sport_1_hd/index.m3u8"
+                name: "Prima Sport 3",
+                url: "https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk3%2Fusergenrx4t0l8sybkr-got.htm",
+                type: "iframe"
             },
             {
                 id: 6,
-                name: "beIN Sports 2 Arabia",
-                url: "https://tv.alziocell.my.id/proxy.php/proxy.php?url=http://dashcloudflare.ddns.net/live/ar/qa/bein/bein_sport_2_hd/index.m3u8"
+                name: "beIN SPORTS 1 Arabia",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_1_hd/index.m3u8",
+                type: "hls"
             },
             {
                 id: 7,
-                name: "beIN Sports 3 Arabia",
-                url: "https://tv.alziocell.my.id/proxy.php/proxy.php?url=http://dashcloudflare.ddns.net/live/ar/qa/bein/bein_sport_3_hd/index.m3u8"
+                name: "beIN SPORTS 1 Arabia (Server 2)",
+                url: "https://balance.footballii.ir/hls2/bein1.m3u8",
+                type: "hls"
             },
             {
                 id: 8,
-                name: "beIN Sports 5 Arabia",
-                url: "https://tv.alziocell.my.id/proxy.php/proxy.php?url=http://dashcloudflare.ddns.net/live/ar/qa/bein/bein_sport_5_hd/index.m3u8"
+                name: "beIN SPORTS 1 Arabia (Server 3)",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://edge22.776740.ir.cdn.ir/hls2/bein1.m3u8",
+                type: "hls"
             },
             {
                 id: 9,
-                name: "beIN Sports 6 Arabia",
-                url: "https://tv.alziocell.my.id/proxy.php/proxy.php?url=http://dashcloudflare.ddns.net/live/ar/qa/bein/bein_sport_6_hd/index.m3u8"
+                name: "beIN SPORTS 2 Arabia",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_2_hd/index.m3u8",
+                type: "hls"
+            },
+            {
+                id: 10,
+                name: "beIN SPORTS 4 Arabia",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_4_hd/index.m3u8",
+                type: "hls"
+            },
+            {
+                id: 11,
+                name: "beIN SPORTS 9 Arabia",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_9_hd/index.m3u8",
+                type: "hls"
+            },
+            {
+                id: 12,
+                name: "Alwan Arriyaidiya 1",
+                url: "https://183.giatvcdn.com/giatv/giatv-avasporttestkrdtv4/avasporttestkrdtv4/chunks.m3u8",
+                type: "hls"
+            },
+            {
+                id: 13,
+                name: "NRT Sport",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/nrt_sport/index.m3u8",
+                type: "hls"
+            },
+            {
+                id: 14,
+                name: "Falcone 1",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/falcone_1/index.m3u8",
+                type: "hls"
+            },
+            {
+                id: 15,
+                name: "Falcone 2",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/falcone_2/index.m3u8",
+                type: "hls"
+            },
+            {
+                id: 16,
+                name: "Aso Sport",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/aso_sport/index.m3u8",
+                type: "hls"
+            },
+            {
+                id: 17,
+                name: "Al-Fajer TV",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://edge22.358598.ir.cdn.ir/hls2/ozfest.m3u8",
+                type: "hls"
+            },
+            {
+                id: 18,
+                name: "IRIB Varzesh",
+                url: "https://edge22.776740.ir.cdn.ir/hls2/varzeshtest.m3u8",
+                type: "hls"
+            },
+            {
+                id: 19,
+                name: "Match! TV",
+                url: "https://bdixtv24.com/tv2.php?id=https://video.beeline.tv/live/d/channel317.isml/manifest-stb.mpd?%7CdrmScheme=clearkey&drmLicense=5e1c798b16d24dc8cbfc7819abf77b4d:4ba5d9aeba2239b425d1cf7b45474333",
+                type: "iframe"
+            },
+            {
+                id: 20,
+                name: "Match! Football 2",
+                url: "https://bdixtv24.com/tv2.php?id=https://video.beeline.tv/live/d/channel320.isml/manifest-stb.mpd?%7CdrmScheme=clearkey&drmLicense=ce7cf9b28d1a8d874accebc44d7e1fcd:cda18d4d20abd5cc778315abe277feb9",
+                type: "iframe"
             }
         ];
 
@@ -293,7 +376,7 @@
                 card.innerHTML = `
                     <div class="flex items-center justify-between mb-1.5">
                         <span class="text-[10px] font-tech font-bold ${idx === 0 ? 'text-laligaRed' : 'text-gray-400'}">CH ${String(idx + 1).padStart(2, '0')}</span>
-                        <span class="text-[9px] font-tech px-1.5 py-0.5 rounded bg-rose-950/60 text-rose-400 border border-rose-800/40">LIVE</span>
+                        <span class="text-[9px] font-tech px-1.5 py-0.5 rounded bg-rose-950/60 text-rose-400 border border-rose-800/40">${ch.type === 'iframe' ? 'IFRAME' : 'LIVE'}</span>
                     </div>
                     <h3 class="font-semibold text-white text-xs group-hover:text-laligaRed transition truncate">${ch.name}</h3>
                 `;
@@ -348,19 +431,39 @@
 
         function loadChannel(index) {
             const ch = channels[index];
+            const vjsWrapper = document.getElementById('vjsWrapper');
+            const iframeEl = document.getElementById('cyber-iframe');
+            const badgeEl = document.getElementById('playerTypeBadge');
+
             document.getElementById('currentChannelDisplay').textContent = ch.name;
             document.getElementById('streamTitleTag').textContent = ch.name;
 
-            if (vjsPlayer) {
-                vjsPlayer.pause();
-                vjsPlayer.src({
-                    src: ch.url,
-                    type: 'application/x-mpegURL'
-                });
-                vjsPlayer.load();
-                vjsPlayer.play().catch(err => console.log("Autoplay memerlukan interaksi pengguna:", err));
+            if (ch.type === 'iframe') {
+                if (vjsPlayer) {
+                    vjsPlayer.pause();
+                }
+                vjsWrapper.classList.add('hidden');
+                iframeEl.classList.remove('hidden');
+                iframeEl.src = ch.url;
+                badgeEl.textContent = 'EMBED / DRM';
+            } else {
+                iframeEl.classList.add('hidden');
+                iframeEl.src = 'about:blank';
+                vjsWrapper.classList.remove('hidden');
+                badgeEl.textContent = 'HLS HD';
+
+                if (vjsPlayer) {
+                    vjsPlayer.pause();
+                    vjsPlayer.src({
+                        src: ch.url,
+                        type: 'application/x-mpegURL'
+                    });
+                    vjsPlayer.load();
+                    vjsPlayer.play().catch(err => console.log("Autoplay memerlukan interaksi pengguna:", err));
+                }
             }
         }
     </script>
 </body>
 </html>
+```[cite: 2]
