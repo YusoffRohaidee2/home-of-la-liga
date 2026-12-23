@@ -156,7 +156,7 @@
                 </div>
                 <div>
                     <label for="channelSelect" class="block text-[10px] font-tech text-gray-400 uppercase tracking-widest">Channel Stream</label>
-                    <span id="currentChannelDisplay" class="text-sm font-bold text-white tracking-wide">beIN SPORTS 1 Australia</span>
+                    <span id="currentChannelDisplay" class="text-sm font-bold text-white tracking-wide">T-Sports</span>
                 </div>
             </div>
 
@@ -179,7 +179,7 @@
                         HLS HD
                     </span>
                     <span id="streamTitleTag" class="text-xs font-semibold text-gray-200">
-                        beIN SPORTS 1 Australia
+                        T-Sports
                     </span>
                 </div>
                 <button id="reloadBtn" class="text-gray-400 hover:text-white bg-slate-900 px-2.5 py-1 rounded-lg text-xs border border-gray-800 transition flex items-center gap-1.5" title="Reload Stream">
@@ -208,7 +208,7 @@
                 <i class="fa-solid fa-bolt"></i> Quick Channel Switcher
             </h2>
 
-            <div id="channelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div id="channelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <!-- Dynamically Generated Cards -->
             </div>
         </section>
@@ -227,117 +227,27 @@
         const channels = [
             {
                 id: 0,
-                name: "beIN SPORTS 1 Australia",
-                url: "https://ameditv.ai.studio/api/proxy?url=http://27.124.71.27/beIN_Sports_1/index.m3u8",
+                name: "T-Sports",
+                url: "https://ameditv.ai.studio/api/proxy?url=http://103.16.24.4:8083/19.m3u8",
                 type: "hls"
             },
             {
                 id: 1,
-                name: "beIN SPORTS 2 Australia",
-                url: "https://ameditv.ai.studio/api/proxy?url=http://27.124.71.27/beIN_Sports_2/index.m3u8",
+                name: "T-Sports (Server 2)",
+                url: "https://ameditv.ai.studio/api/proxy?url=http://103.209.196.22:84/feed1001/index.m3u8",
                 type: "hls"
             },
             {
                 id: 2,
-                name: "Z'Or TV",
-                url: "https://stream8.cinerama.uz/1016/index.m3u8",
+                name: "Premier Sports 1 UK",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://edge02.cdn.omxx.net/live/en/uk/unit/premier_sports/index.m3u8",
                 type: "hls"
             },
             {
                 id: 3,
-                name: "Prima Sport 2",
-                url: "https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk2%2Fusergenrnd0clv03fyt-got.htm",
+                name: "Premier Sports 2 UK",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://edge02.cdn.omxx.net/live/en/uk/unit/premier_sports_2_hd/index.m3u8",
                 type: "hls"
-            },
-            {
-                id: 4,
-                name: "Prima Sport 3",
-                url: "https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk3%2Fusergenrx4t0l8sybkr-got.htm",
-                type: "hls"
-            },
-            {
-                id: 5,
-                name: "Prima Sport 5",
-                url: "https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuk5%2Fusergen0grnd8l2y6gw-got.htm",
-                type: "hls"
-            },
-            {
-                id: 6,
-                name: "beIN SPORTS 1 Arabia",
-                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://balance.footballii.ir/hls2/bein1.m3u8",
-                type: "hls"
-            },
-            {
-                id: 7,
-                name: "beIN SPORTS 1 Arabia (Server 2)",
-                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://edge22.776740.ir.cdn.ir/hls2/bein1.m3u8",
-                type: "hls"
-            },
-            {
-                id: 8,
-                name: "beIN SPORTS 1 Arabia (Server 3)",
-                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein1.m3u8",
-                type: "hls"
-            },
-            {
-                id: 9,
-                name: "beIN SPORTS 2 Arabia",
-                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein2.m3u8",
-                type: "hls"
-            },
-            {
-                id: 10,
-                name: "beIN SPORTS 3 Arabia",
-                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein3.m3u8",
-                type: "hls"
-            },
-            {
-                id: 11,
-                name: "beIN SPORTS 4 Arabia",
-                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein4.m3u8",
-                type: "hls"
-            },
-            {
-                id: 12,
-                name: "beIN SPORTS 8 Arabia",
-                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein8.m3u8",
-                type: "hls"
-            },
-            {
-                id: 13,
-                name: "AVA Sport 2",
-                url: "https://ameditv.ai.studio/api/proxy?url=http://185.95.184.33:25461/live/11787/2486/4690.m3u8",
-                type: "hls"
-            },
-            {
-                id: 14,
-                name: "NRT Sport",
-                url: "https://ameditv.ai.studio/api/proxy?url=http://185.95.184.33:25461/live/11787/2486/167.m3u8",
-                type: "hls"
-            },
-            {
-                id: 15,
-                name: "Al-Fajer TV",
-                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://e.siar.us/live/ozfest.m3u8",
-                type: "hls"
-            },
-            {
-                id: 16,
-                name: "Match! TV",
-                url: "https://bdixtv24.com/tv2.php?id=https://video.beeline.tv/live/d/channel317.isml/manifest-stb.mpd?%7CdrmScheme=clearkey&drmLicense=5e1c798b16d24dc8cbfc7819abf77b4d:4ba5d9aeba2239b425d1cf7b45474333",
-                type: "iframe"
-            },
-            {
-                id: 17,
-                name: "Match! Football 2",
-                url: "https://bdixtv24.com/tv2.php?id=https://video.beeline.tv/live/d/channel320.isml/manifest-stb.mpd?%7CdrmScheme=clearkey&drmLicense=ce7cf9b28d1a8d874accebc44d7e1fcd:cda18d4d20abd5cc778315abe277feb9",
-                type: "iframe"
-            },
-            {
-                id: 18,
-                name: "Arena Sport Premium 4",
-                url: "https://bdixtv24.com/tv2.php?id=https://webtvstream.bhtelecom.ba/hls15/as_premium4.mpd?n=browsernull-cdn.sam.net?%7CdrmScheme=clearkey&drmLicense=c18b6aa739be4c0b774605fcfb5d6b68:e41c3a6f7532b2e3a828d9580124c89d",
-                type: "iframe"
             }
         ];
 
